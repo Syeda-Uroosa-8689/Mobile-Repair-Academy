@@ -15,8 +15,8 @@ const MAX_AGE_MS = env.sessionMaxAgeDays * 24 * 60 * 60 * 1000;
 function cookieOptions() {
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.nodeEnv === 'production', // HTTPS-only in production
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
+    secure: env.nodeEnv === 'production',
     path: '/',
     maxAge: MAX_AGE_MS
   };
